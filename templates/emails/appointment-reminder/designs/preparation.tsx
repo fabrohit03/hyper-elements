@@ -12,7 +12,7 @@ export default function Preparation() {
       service="First Consultation"
       provider="Dr. Emily Carter"
       date="February 12"
-      time="02:00 PM"
+      time="2:00 PM"
       location="Wellness Care Center"
       instructions="Please bring your previous medical reports, a valid ID and your insurance details. Arrive 15 minutes before your scheduled appointment."
       confirmLink="https://orbit.example/appointments/confirm/456"

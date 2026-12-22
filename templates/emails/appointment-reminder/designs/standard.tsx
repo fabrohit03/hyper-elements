@@ -14,10 +14,8 @@ export default function Standard() {
       date="January 20"
       time="10:30 AM"
       location="Bright Smile Dental Clinic"
-      instructions="Please arrive 10 minutes early for your appointment."
       confirmLink="https://orbit.example/appointments/confirm/123"
       rescheduleLink="https://orbit.example/appointments/reschedule/123"
-      cancelLink="https://orbit.example/appointments/cancel/123"
     />
   );
 }
