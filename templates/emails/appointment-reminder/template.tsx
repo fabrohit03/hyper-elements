@@ -111,7 +111,7 @@ export function appointmentReminder(brand: Brand) {
     version: "1.0.0",
     label: "Appointment reminder",
     description:
-      "A reminder with prominent appointment date and time, service details, and links to confirm or reschedule.",
+      "A reminder with prominent appointment date and time, service details, and links to confirm or reschedule",
 
     root: "Email",
     fields,
@@ -265,23 +265,15 @@ export function appointmentReminder(brand: Brand) {
             <Row
               stackOnMobile={false}
               style={{
-                justifyContent: "space-between",
                 gap: token("spacing.md"),
               }}
             >
-              <Text style={label}>Provider</Text>
-              <Text field="provider">{v.provider}</Text>
-            </Row>
-
-            <Row
-              stackOnMobile={false}
-              style={{
-                justifyContent: "space-between",
-                gap: token("spacing.md"),
-              }}
-            >
-              <Text style={label}>Location</Text>
-              <Text field="location">{v.location}</Text>
+              <Column style={{ width: 96 }}>
+                <Text style={label}>Provider</Text>
+              </Column>
+              <Column>
+                <Text field="provider">{v.provider}</Text>
+              </Column>
             </Row>
           </Column>
 
@@ -344,13 +336,13 @@ export function appointmentReminder(brand: Brand) {
               alignItems: "center",
             }}
           >
-            <Text style={small}>
+            <Text style={{ ...small, textAlign: "center" }}>
               {brand.address
                 ? `${brand.name} \u00B7 ${brand.address}`
                 : brand.name}
             </Text>
 
-            <Text style={small}>
+            <Text style={{ ...small, textAlign: "center" }}>
               Questions?{" "}
               <Link href={brand.links.help}>Contact {brand.name} support</Link>
             </Text>
