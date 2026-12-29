@@ -4,6 +4,7 @@ import {
   Email,
   Heading,
   Image,
+  LineBreak,
   Link,
   Row,
   Text,
@@ -11,6 +12,7 @@ import {
   token,
 } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
+import { Fragment } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/orbit";
@@ -95,6 +97,9 @@ const fields = {
   }),
 };
 
+/** What was written on each line, without blank lines before the first or after the last. */
+const lines = (text: string) => text.trim().split(/\r\n|\r|\n/);
+
 export function appointmentReminder(brand: Brand) {
   const small = {
     fontSize: token("fontSizes.small"),
@@ -166,6 +171,7 @@ export function appointmentReminder(brand: Brand) {
           style={{
             padding: token("spacing.xl"),
             gap: token("spacing.lg"),
+            mobile: { padding: [token("spacing.xl"), token("spacing.md")] },
           }}
         >
           {/* Brand logo */}
@@ -199,6 +205,7 @@ export function appointmentReminder(brand: Brand) {
               backgroundColor: token("colors.background"),
               padding: token("spacing.lg"),
               borderRadius: token("radii.md"),
+              mobile: { padding: [token("spacing.lg"), token("spacing.md")] },
               gap: token("spacing.sm"),
               alignItems: "center",
             }}
@@ -245,6 +252,7 @@ export function appointmentReminder(brand: Brand) {
               backgroundColor: token("colors.background"),
               padding: token("spacing.lg"),
               borderRadius: token("radii.md"),
+              mobile: { padding: [token("spacing.lg"), token("spacing.md")] },
             }}
           >
             <Text
@@ -278,7 +286,7 @@ export function appointmentReminder(brand: Brand) {
           </Column>
 
           {/* Optional preparation instructions */}
-          {v.instructions && (
+          {v.instructions?.trim() && (
             <Column style={{ gap: token("spacing.xs") }}>
               <Text
                 style={{
@@ -291,7 +299,14 @@ export function appointmentReminder(brand: Brand) {
                 Before your visit
               </Text>
 
-              <Text field="instructions">{v.instructions}</Text>
+              <Text field="instructions">
+                {lines(v.instructions).map((line, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && <LineBreak />}
+                    {line}
+                  </Fragment>
+                ))}
+              </Text>
             </Column>
           )}
 
@@ -319,7 +334,7 @@ export function appointmentReminder(brand: Brand) {
               <>
                 {" or "}
                 <Link field="cancelLink" href={v.cancelLink}>
-                  Cancel the appointment
+                  cancel the appointment
                 </Link>
               </>
             )}
