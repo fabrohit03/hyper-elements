@@ -106,11 +106,6 @@ export function appointmentReminder(brand: Brand) {
     color: token("colors.muted"),
   } as const;
 
-  const label = {
-    fontSize: token("fontSizes.small"),
-    color: token("colors.muted"),
-  } as const;
-
   return template({
     id: "emails.AppointmentReminder",
     version: "1.0.0",
@@ -169,9 +164,8 @@ export function appointmentReminder(brand: Brand) {
       >
         <Column
           style={{
-            padding: token("spacing.xl"),
+            padding: [token("spacing.xl"), token("spacing.md"), token("spacing.lg")],
             gap: token("spacing.lg"),
-            mobile: { padding: [token("spacing.xl"), token("spacing.md")] },
           }}
         >
           {/* Brand logo */}
@@ -183,174 +177,167 @@ export function appointmentReminder(brand: Brand) {
                 height: brand.logo.height,
               }}
               alt={brand.logo.alt}
-              style={{ width: 140 }}
+              style={{ width: 150 }}
             />
           </Column>
 
-          {/* Greeting */}
-          <Column style={{ gap: token("spacing.sm") }}>
-            <Heading level={1}>Appointment reminder</Heading>
-
-            <Text field="customer">Hello {v.customer},</Text>
-
-            <Text>
-              This is a friendly reminder about your upcoming appointment.
-              Please review the details below.
-            </Text>
-          </Column>
-
-          {/* Appointment date and time hero */}
           <Column
             style={{
               backgroundColor: token("colors.background"),
-              padding: token("spacing.lg"),
               borderRadius: token("radii.md"),
-              mobile: { padding: [token("spacing.lg"), token("spacing.md")] },
-              gap: token("spacing.sm"),
-              alignItems: "center",
+              border: {
+                width: 1,
+                style: "solid",
+                color: token("colors.border"),
+              },
             }}
           >
-            <Text
-              field="date"
+            {/* Appointment date and time, on the brand's color */}
+            <Column
               style={{
-                fontSize: 30,
-                fontWeight: 700,
-                lineHeight: 1.2,
-                color: token("colors.primary"),
-                textAlign: "center",
+                backgroundColor: token("colors.primary"),
+                color: token("colors.primaryForeground"),
+                padding: [token("spacing.xl"), token("spacing.xl"), token("spacing.lg")],
+                gap: token("spacing.sm"),
+                borderRadius: {
+                  topLeft: token("radii.md"),
+                  topRight: token("radii.md"),
+                },
+                mobile: { padding: [token("spacing.lg"), token("spacing.md")] },
               }}
             >
-              {v.date}
-            </Text>
-
-            <Text
-              field="time"
-              style={{
-                fontSize: 20,
-                fontWeight: 700,
-                textAlign: "center",
-              }}
-            >
-              {v.time}
-            </Text>
-
-            <Text
-              field="location"
-              style={{
-                color: token("colors.muted"),
-                textAlign: "center",
-              }}
-            >
-              {v.location}
-            </Text>
-          </Column>
-
-          {/* Appointment details */}
-          <Column
-            style={{
-              gap: token("spacing.md"),
-              backgroundColor: token("colors.background"),
-              padding: token("spacing.lg"),
-              borderRadius: token("radii.md"),
-              mobile: { padding: [token("spacing.lg"), token("spacing.md")] },
-            }}
-          >
-            <Text
-              style={{
-                ...small,
-                fontWeight: 700,
-                letterSpacing: 1.5,
-                textTransform: "uppercase",
-              }}
-            >
-              Appointment details
-            </Text>
-
-            <Heading level={2} field="service">
-              {v.service}
-            </Heading>
-
-            <Row
-              stackOnMobile={false}
-              style={{
-                gap: token("spacing.md"),
-              }}
-            >
-              <Column style={{ width: 96 }}>
-                <Text style={label}>Provider</Text>
-              </Column>
-              <Column>
-                <Text field="provider">{v.provider}</Text>
-              </Column>
-            </Row>
-          </Column>
-
-          {/* Optional preparation instructions */}
-          {v.instructions?.trim() && (
-            <Column style={{ gap: token("spacing.xs") }}>
               <Text
                 style={{
-                  ...small,
+                  fontSize: token("fontSizes.small"),
                   fontWeight: 700,
                   letterSpacing: 1.5,
                   textTransform: "uppercase",
+                  color: token("colors.primaryForeground"),
                 }}
               >
-                Before your visit
+                Appointment reminder
               </Text>
 
-              <Text field="instructions">
-                {lines(v.instructions).map((line, i) => (
-                  <Fragment key={i}>
-                    {i > 0 && <LineBreak />}
-                    {line}
-                  </Fragment>
-                ))}
+              <Heading
+                level={1}
+                field="date"
+                style={{ color: token("colors.primaryForeground") }}
+              >
+                {v.date}
+              </Heading>
+
+              <Text
+                field="time"
+                style={{
+                  fontSize: 24,
+                  fontWeight: 700,
+                  lineHeight: 1.25,
+                  color: token("colors.primaryForeground"),
+                }}
+              >
+                {v.time}
               </Text>
             </Column>
-          )}
 
-          {/* Confirmation button */}
-          <Column style={{ alignItems: "center" }}>
-            <Button
-              field="confirmLink"
-              href={v.confirmLink}
+            <Column
               style={{
-                borderRadius: token("radii.sm"),
-                padding: [token("spacing.sm"), token("spacing.lg")],
+                padding: token("spacing.xl"),
+                gap: token("spacing.md"),
+                mobile: { padding: [token("spacing.lg"), token("spacing.md")] },
               }}
             >
-              Confirm appointment
-            </Button>
+              {/* Greeting */}
+              <Text field="customer">Hello {v.customer},</Text>
+
+              <Text>Here are the details of your upcoming appointment.</Text>
+
+              {/* Appointment details */}
+              <Column
+                style={{
+                  backgroundColor: token("colors.surface"),
+                  borderRadius: token("radii.sm"),
+                  padding: token("spacing.lg"),
+                  gap: token("spacing.sm"),
+                  mobile: { padding: token("spacing.md") },
+                }}
+              >
+                <Heading level={2} field="service">
+                  {v.service}
+                </Heading>
+
+                <Row stackOnMobile={false} style={{ gap: token("spacing.md") }}>
+                  <Column style={{ width: 72 }}>
+                    <Text style={small}>Provider</Text>
+                  </Column>
+                  <Column>
+                    <Text field="provider">{v.provider}</Text>
+                  </Column>
+                </Row>
+
+                <Row stackOnMobile={false} style={{ gap: token("spacing.md") }}>
+                  <Column style={{ width: 72 }}>
+                    <Text style={small}>Location</Text>
+                  </Column>
+                  <Column>
+                    <Text field="location">{v.location}</Text>
+                  </Column>
+                </Row>
+              </Column>
+
+              {/* Confirmation button */}
+              <Button
+                field="confirmLink"
+                href={v.confirmLink}
+                style={{
+                  borderRadius: token("radii.sm"),
+                  padding: [token("spacing.sm"), token("spacing.lg")],
+                }}
+              >
+                Confirm appointment
+              </Button>
+
+              {/* Optional preparation instructions */}
+              {v.instructions?.trim() && (
+                <Column
+                  style={{
+                    gap: token("spacing.xs"),
+                    padding: [token("spacing.sm"), 0, 0],
+                  }}
+                >
+                  <Text style={{ fontWeight: 700 }}>Before your visit</Text>
+
+                  <Text field="instructions">
+                    {lines(v.instructions).map((line, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && <LineBreak />}
+                        {line}
+                      </Fragment>
+                    ))}
+                  </Text>
+                </Column>
+              )}
+
+              {/* Appointment management links */}
+              <Text style={{ color: token("colors.muted") }}>
+                Need to make a change?{" "}
+                <Link field="rescheduleLink" href={v.rescheduleLink}>
+                  Reschedule your appointment
+                </Link>
+                {v.cancelLink && (
+                  <>
+                    {" or "}
+                    <Link field="cancelLink" href={v.cancelLink}>
+                      cancel the appointment
+                    </Link>
+                  </>
+                )}
+                .
+              </Text>
+            </Column>
           </Column>
 
-          {/* Appointment management links */}
-          <Text>
-            Need to make a change?{" "}
-            <Link field="rescheduleLink" href={v.rescheduleLink}>
-              Reschedule your appointment
-            </Link>
-            {v.cancelLink && (
-              <>
-                {" or "}
-                <Link field="cancelLink" href={v.cancelLink}>
-                  cancel the appointment
-                </Link>
-              </>
-            )}
-            .
-          </Text>
-
           {/* Footer */}
-          <Column
-            style={{
-              backgroundColor: token("colors.background"),
-              padding: token("spacing.md"),
-              borderRadius: token("radii.sm"),
-              gap: token("spacing.xs"),
-              alignItems: "center",
-            }}
-          >
+          <Column style={{ gap: token("spacing.xs") }}>
             <Text style={{ ...small, textAlign: "center" }}>
               {brand.address
                 ? `${brand.name} \u00B7 ${brand.address}`
@@ -358,8 +345,9 @@ export function appointmentReminder(brand: Brand) {
             </Text>
 
             <Text style={{ ...small, textAlign: "center" }}>
-              Questions?{" "}
-              <Link href={brand.links.help}>Contact {brand.name} support</Link>
+              <Link href={`${brand.links.site}/`}>Visit {brand.name}</Link>
+              {" \u00B7 "}
+              <Link href={brand.links.help}>Get help from {brand.name}</Link>
             </Text>
           </Column>
         </Column>
