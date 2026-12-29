@@ -6,7 +6,6 @@ import {
   Image,
   LineBreak,
   Link,
-  Row,
   Text,
   prop,
   token,
@@ -256,32 +255,23 @@ export function appointmentReminder(brand: Brand) {
                 style={{
                   backgroundColor: token("colors.surface"),
                   borderRadius: token("radii.sm"),
-                  padding: token("spacing.lg"),
+                  padding: token("spacing.md"),
                   gap: token("spacing.sm"),
-                  mobile: { padding: token("spacing.md") },
                 }}
               >
                 <Heading level={2} field="service">
                   {v.service}
                 </Heading>
 
-                <Row stackOnMobile={false} style={{ gap: token("spacing.md") }}>
-                  <Column style={{ width: 72 }}>
-                    <Text style={small}>Provider</Text>
-                  </Column>
-                  <Column>
-                    <Text field="provider">{v.provider}</Text>
-                  </Column>
-                </Row>
+                <Column>
+                  <Text style={small}>Provider</Text>
+                  <Text field="provider">{v.provider}</Text>
+                </Column>
 
-                <Row stackOnMobile={false} style={{ gap: token("spacing.md") }}>
-                  <Column style={{ width: 72 }}>
-                    <Text style={small}>Location</Text>
-                  </Column>
-                  <Column>
-                    <Text field="location">{v.location}</Text>
-                  </Column>
-                </Row>
+                <Column>
+                  <Text style={small}>Location</Text>
+                  <Text field="location">{v.location}</Text>
+                </Column>
               </Column>
 
               {/* Confirmation button */}
