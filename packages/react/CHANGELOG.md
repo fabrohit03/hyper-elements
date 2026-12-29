@@ -14,6 +14,14 @@ Versions before 0.3.0 were published as `@unlayer/react-elements`.
   style is `none`, and one in a Row that wraps its words. An Email's Button
   gives no warning, as it grows to its label.
 
+### Lists on a Page keep their indent on phones
+
+Setting `mobile.padding` on a `List` now leaves room for its numbers or bullets. Previously, setting it to zero
+could put the markers outside the screen.
+
+If you added phone padding to a `List` by hand to make that room, remove it: the indent is now added to it, so a left
+padding of 36px on phones, on a list with a 36px indent, gives 72px.
+
 ### The builder keeps what's hidden on phones or desktops
 
 - A `Grid` with `hidden` hides each of the builder's rows it's written as, there. Before, `toDesign()` wrote its rows
